@@ -11,7 +11,7 @@ Half-Life Deathmatch / Counter-Strike 1.6 dedicated server on [ReHLDS](https://g
 
 | Env | Default | |
 |---|---|---|
-| GAME | valve | `valve` or `cstrike` |
+| GAME | valve | `valve`, `cstrike`, `czero`, `dod` or `tfc` (the last three get the ReHLDS engine only; CZ uses its built-in bots) |
 | PORT | 27015 | UDP |
 | MAP | crossfire / de_dust2 | first map |
 | MAXPLAYERS | 16 | |
