@@ -24,7 +24,7 @@ RUN set -eu; mkdir -p /out/engine /out/common/addons /out/valve /out/cstrike; \
     unzip -q bhl.zip 'BugfixedHL-1.13.2-server/valve_addon/dlls/hl.so' 'BugfixedHL-1.13.2-server/valve_addon/delta.lst' -d b && \
       mkdir -p /out/valve/dlls && cp b/BugfixedHL-1.13.2-server/valve_addon/dlls/hl.so /out/valve/dlls/ && cp b/BugfixedHL-1.13.2-server/valve_addon/delta.lst /out/valve/; \
     tar -xJf jk_botti.tar.xz -C /out/valve; \
-    chmod -R a+rX /out
+    chmod 755 /out/engine/hlds_linux /out/engine/hltv; chmod -R a+rX /out
 
 FROM debian:trixie-slim
 LABEL org.opencontainers.image.title="ReHLDS GoldSrc server (Half-Life DM / Counter-Strike 1.6)" \
