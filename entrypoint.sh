@@ -6,6 +6,8 @@ mkdir -p /data/home "$S" /data/steamcmd
 [ -x /data/steamcmd/steamcmd.sh ] || cp -a /opt/steamcmd/. /data/steamcmd/
 case "$GAME" in valve|cstrike|czero|dod|tfc) ;; *) echo "GAME must be valve, cstrike, czero, dod or tfc"; exit 1;; esac
 V=""; [ "$VALIDATE" = "1" ] && V=validate
+# A new mod on an existing install is only fetched by a validate pass.
+[ -d "$S/$GAME/maps" ] || V=validate
 MODCFG=""; [ "$GAME" != "valve" ] && MODCFG="+app_set_config 90 mod $GAME"
 if [ "$UPDATE" = "1" ] || [ ! -d "$S/$GAME/maps" ]; then
   # App 90 often needs more than one pass before it reports success.
